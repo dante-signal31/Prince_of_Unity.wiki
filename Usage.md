@@ -1,8 +1,8 @@
 Under every action its available options are listed.
 
-## Keyboard
+### Keyboard
 
-### Movement and usual play
+#### Movement and usual play
 
 * Move right
   - D
@@ -41,7 +41,7 @@ Under every action its available options are listed.
 * Cancel
   - N
  
-### Cheat options
+#### Cheat options
 
 *  Skip to next level
    - Ctrl + L
@@ -64,11 +64,11 @@ Under every action its available options are listed.
 * Get sword
   - Ctrl + E
 
-## Gamepad
+### Gamepad
 
 I've been using an XBox like controller.
 
-### Movement and usual play
+#### Movement and usual play
 
 * Move right
   - D-Pad/Right
@@ -103,7 +103,7 @@ I've been using an XBox like controller.
 * Cancel
   - Button West (X)
  
-### Cheat options
+#### Cheat options
 
 *  Skip to next level
    - Left Shoulder (LB) + Right Stick Press
