@@ -1,5 +1,3 @@
-# Usage
-
 Under every action its available options are listed.
 
 ## Keyboard
