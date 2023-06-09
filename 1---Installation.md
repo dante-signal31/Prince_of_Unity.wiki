@@ -55,9 +55,41 @@ Specifically make sure the *ubuntu* and *jammy* part appears, manually editing f
 If you'are trying to enable the RPM repository in a not Fedora 37 box, you may find a similar problem, so fix it the same.
 
 ### Signature verification
-Every installer is signed to allow authenticity verification. This let you check that those packages you download from itch.io are genuine.
+Every installer is signed to allow authenticity verification. This lets you check that those packages you download from itch.io are genuine.
 
 #### Windows installer signature verification
 Windows installer are signed with a certificate with [this public key](https://github.com/dante-signal31/Prince_of_Unity/blob/master/PublicKeys/dante_signal31_pub.cer). To import that public key, just download it to your computer, right-click over downloaded file and select  "*Install certificate*". After that select computer as key storage location and select manually "*trusted root certification entities*" as certificate storage.
 
+You only have to import this key the first time you check signatures, from that moment you can keep it while that public key is valid. Current key have an expiration time of 5 years.
+
 Once you have imported that public key, you can verify a downloaded installer rigth-clicking over it to open its *Properties* window. At that window there is a tab for "*Digital signatures*". You should see a certificate called *dante.signal31*, so select it and click *Details* button. There you should se a message saying that digital signature is correct. If not then you are not imported the public key properly or the installer is not genuine.
+
+#### Linux installers signature verification
+Linux installers are signed too, but their verification processes depends on whether they are DEB or RPM packages. What they have in common is the GPG key used to sign them, [whose public key is this](https://github.com/dante-signal31/Prince_of_Unity/blob/master/PublicKeys/prince_pub.gpg).
+
+First of all, download that public to your computer and import it with this command:
+```bash
+$ gpg —import prince_pub.gpg
+```
+You only have to import this key the first time you check signatures, from that moment you can keep it while that public key is valid. Current key have an expiration time of 5 years.
+
+Once imported you can verify the downloaded installer.
+
+For DEB installers you can do:
+```bash
+$ dpkg-sig --verify prince-of-unity_1.1.10_amd64.deb
+Processing prince-of-unity_1.1.10_amd64.deb...
+GOODSIG _gpgbuilder B136AA80164FAA7C3AAD272B0FA0882E4F3BACAA 1684144179
+```
+While you read "*GOODSIG*" everything is right.
+
+For RPM installers you have to import GPG public kay as we saw before, but besides you have to import into your RPM database:
+```bash
+$ sudo rpm --import prince_pub.gpg
+```
+Once imported, both to GPG database and RP one, you canverify the installer signature:
+```bash
+$ rpm --checksig prince-of-unity-1.1.10-1.x86_64.rpm 
+prince-of-unity-1.1.10-1.x86_64.rpm: digests signatures OK 
+```
+While you read "*signatures OK*" everything is right.
