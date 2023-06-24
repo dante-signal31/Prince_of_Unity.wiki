@@ -69,7 +69,7 @@ Linux installers are signed too, but their verification processes depends on whe
 
 First of all, download that public to your computer and import it with this command:
 ```bash
-$ gpg —import prince_pub.gpg
+$ gpg --import prince_pub.gpg
 ```
 You only have to import this key the first time you check signatures, from that moment you can keep it while that public key is valid. Current key have an expiration time of 5 years.
 
