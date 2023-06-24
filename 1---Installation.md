@@ -1,3 +1,4 @@
+# Installation
 ### Windows
 You can find a windows installer at [itch.io project page](https://dantesignal31.itch.io/prince-of-unity).
 
