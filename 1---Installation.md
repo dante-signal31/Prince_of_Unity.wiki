@@ -1,24 +1,25 @@
-### Windows
+# Installation
+## Windows
 You can find a windows installer at [itch.io project page](https://dantesignal31.itch.io/prince-of-unity).
 
 Just download and execute it to install the game. An icon will appear at your desktop to run the game.
 
 To uninstall, use Windows Control Panel as with any other application.
 
-### Linux
+## Linux
 You can get the game package for Linux from to sources: itch.io and packagecloud.io
 
-#### Itch.io
+### Itch.io
 You can find three Linux installers flavours at [itch.io project page](https://dantesignal31.itch.io/prince-of-unity).
 
 * ZIP package: It's just the game folder compressed as a ZIP. Unzip wherever it fits you and run the executable 'Prince of Unity' to start the game.
 * DEB package: In a Debian like system just double click over package, then usually a tool like GDebi will be started to allow you to install the package graphically.If you prefer console tools, just open a shell, go to folder where package has been downloaded, and type *sudo dpkg -i <package_name>*
 * RPM package: In a Red Hat like system just open a shell, go to folder where package has been downloaded, and type *sudo dnf install <package_name>*
 
-#### GitHub Releases
+### GitHub Releases
 Here, at this repository front page there is a Releases section where you can find the same packages that are uploaded to itchio.io for the very last version.
 
-#### Packagecloud.io
+### Packagecloud.io
 Thanks to their support to open source projects, I've been able to host there repositories for DEB and RPM packages of Prince of Unity.
 
 This is the preferred way of installation because using a repository has the benefit of continuous updates so you have not to check Prince of Unity website to get updates. 
@@ -54,17 +55,17 @@ Specifically make sure the *ubuntu* and *jammy* part appears, manually editing f
 
 If you'are trying to enable the RPM repository in a not Fedora 37 box, you may find a similar problem, so fix it the same.
 
-### Signature verification
+## Signature verification
 Every installer is signed to allow authenticity verification. This lets you check that those packages you download from itch.io are genuine.
 
-#### Windows installer signature verification
+### Windows installer signature verification
 Windows installer are signed with a certificate with [this public key](https://github.com/dante-signal31/Prince_of_Unity/blob/master/PublicKeys/dante_signal31_pub.cer). To import that public key, just download it to your computer, right-click over downloaded file and select  "*Install certificate*". After that select computer as key storage location and select manually "*trusted root certification entities*" as certificate storage.
 
 You only have to import this key the first time you check signatures, from that moment you can keep it while that public key is valid. Current key have an expiration time of 5 years.
 
 Once you have imported that public key, you can verify a downloaded installer rigth-clicking over it to open its *Properties* window. At that window there is a tab for "*Digital signatures*". You should see a certificate called *dante.signal31*, so select it and click *Details* button. There you should se a message saying that digital signature is correct. If not then you are not imported the public key properly or the installer is not genuine.
 
-#### Linux installers signature verification
+### Linux installers signature verification
 Linux installers are signed too, but their verification processes depends on whether they are DEB or RPM packages. What they have in common is the GPG key used to sign them, [whose public key is this](https://github.com/dante-signal31/Prince_of_Unity/blob/master/PublicKeys/prince_pub.gpg).
 
 First of all, download that public to your computer and import it with this command:
